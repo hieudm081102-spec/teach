@@ -333,6 +333,8 @@ body.page-topic-1 {
   background: #ece3d6;
   box-shadow: 0 2px 8px rgba(120, 90, 50, 0.08);
   cursor: pointer;
+  color: inherit;              /* ô là link: giữ màu chữ như thường */
+  text-decoration: none;
   transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -349,12 +351,20 @@ body.page-topic-1 {
 .image-placeholder {
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: #d9cdbc;
+  background-color: #d9cdbc;
+  background-size: cover;
+  background-position: center;
   transition: transform 0.4s ease;
 }
 
 .topic-card:hover .image-placeholder {
   transform: scale(1.06);              /* subtle zoom */
+}
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 .text-placeholder {

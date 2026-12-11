@@ -19,7 +19,7 @@ const DROPDOWN_MENUS = {
   "/thethao": {
     title: "Thể thao",
     items: [
-      { label: "Bóng đá", href: "#" },
+      { label: "Đá bóng", href: "/thethao/bongda" },
       { label: "Bóng chuyền", href: "#" },
       { label: "Cầu lông", href: "#" },
       { label: "Kĩ năng khác", href: "#" },

@@ -1,17 +1,21 @@
+import TopicCard from "@/components/TopicCard";
+
 export const metadata = { title: "Thể Thao | Daycon" };
 
-export default function ChuDe1() {
+// Thêm ảnh: điền đường dẫn vào image
+const CARDS = [
+  { id: "bongda", title: "Đá bóng", image: "/images/footballimg.png", href: "/thethao/bongda" },
+  { id: "o2", image: "" },
+  { id: "o3", image: "" },
+  { id: "o4", image: "" },
+];
+
+export default function TheThao() {
   return (
     <main className="content content-topic">
       <div className="topic-grid">
-        {[1, 2, 3, 4].map((n) => (
-          <article className="topic-card" key={n}>
-            <div className="card-image-wrap">
-              <div className="image-placeholder"></div>
-            </div>
-            <div className="text-placeholder title-placeholder"></div>
-            <div className="text-placeholder description-placeholder"></div>
-          </article>
+        {CARDS.map(({ id, ...card }) => (
+          <TopicCard key={id} {...card} />
         ))}
       </div>
     </main>
