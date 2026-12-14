@@ -4,28 +4,20 @@ import Link from "next/link";
 import { useState } from "react";
 import styles from "../training.module.css";
 
-const MINUTES = [10, 15, 20, 30, 45, 60];
-const SESSIONS = [2, 3, 4, 5, 6, 7];
 const SECTIONS = [
-  ["description", "📝 Mô tả ngắn"],
-  ["instructions", "👟 Hướng dẫn thực hiện"],
-  ["parent_guidance", "👨‍👧 Dành cho phụ huynh"],
+  ["description", "📝 Mô tả bài tập"],
+  ["instructions", "👟 Cách thực hiện"],
+  ["parent_guidance", "👨‍👧 Hướng dẫn dành cho phụ huynh"],
 ];
 
-function Choice({ legend, name, options, unit, value, onChange }) {
-  return (
-    <fieldset className={styles.field}>
-      <legend>{legend}</legend>
-      <div className={styles.chips}>
-        {options.map((n) => (
-          <label key={n}>
-            <input type="radio" name={name} checked={value === n} onChange={() => onChange(n)} />
-            <span>{n} {unit}</span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  );
+// Một số nội dung trong database lưu xuống dòng dưới dạng ký tự \\n.
+// Chuyển chúng thành xuống dòng thật trước khi hiển thị.
+function formatExerciseText(value) {
+  if (typeof value !== "string") return value ?? "";
+  return value
+    .replace(/\\r\\n/g, "\n")
+    .replace(/\\n/g, "\n")
+    .replace(/\\r/g, "\n");
 }
 
 function Media({ items, name }) {
@@ -40,15 +32,15 @@ function Media({ items, name }) {
         ) : item.video ? (
           <video key={item.url} src={item.url} controls autoPlay loop muted playsInline onError={() => setFailed(true)} />
         ) : (
-          // eslint-disable-next-line @next/next/no-img-element -- GIF từ URL trong database
+          // eslint-disable-next-line @next/next/no-img-element -- GIF/ảnh được quản lý trong database
           <img key={item.url} src={item.url} alt={`Minh họa: ${name}`} onError={() => setFailed(true)} />
         )}
       </div>
       {items.length > 1 && (
         <div className={styles.picker}>
-          {items.map((m, i) => (
-            <button key={i} type="button" aria-pressed={i === pick}
-              onClick={() => { setPick(i); setFailed(false); }}>Hình {i + 1}</button>
+          {items.map((media, index) => (
+            <button key={`${media.url}-${index}`} type="button" aria-pressed={index === pick}
+              onClick={() => { setPick(index); setFailed(false); }}>Minh họa {index + 1}</button>
           ))}
         </div>
       )}
@@ -56,25 +48,18 @@ function Media({ items, name }) {
   );
 }
 
-export default function Trainer({ skillName, exercises }) {
-  const [minutes, setMinutes] = useState(15);
-  const [sessions, setSessions] = useState(3);
-  const [index, setIndex] = useState(null); // null = đang thiết lập lịch
+export default function Trainer({ skillId, skillName, levelName, exercises }) {
+  const [index, setIndex] = useState(0);
   const [done, setDone] = useState(false);
   const total = exercises.length;
 
-  if (index === null) {
+  if (total === 0) {
     return (
-      <div className={styles.setup}>
-        <h1>{skillName}</h1>
-        <Choice legend="⏱️ Mỗi ngày tập bao lâu?" name="minutes" unit="phút" options={MINUTES} value={minutes} onChange={setMinutes} />
-        <Choice legend="📅 Mỗi tuần tập mấy buổi?" name="sessions" unit="buổi" options={SESSIONS} value={sessions} onChange={setSessions} />
-        {total === 0 && <p>Kỹ năng này chưa có bài tập được xuất bản.</p>}
-        <button type="button" className={styles.primary} disabled={!total} onClick={() => setIndex(0)}>
-          Bắt đầu tập luyện
-        </button>
-        <Link href="/thethao/bongda/co-ban">Chọn kỹ năng khác</Link>
-      </div>
+      <section className={styles.emptyState}>
+        <h1>{skillName} · {levelName}</h1>
+        <p>Level này chưa có bài tập được xuất bản.</p>
+        <Link href="/thethao/bongda/co-ban">Quay lại danh sách kỹ năng</Link>
+      </section>
     );
   }
 
@@ -83,37 +68,53 @@ export default function Trainer({ skillName, exercises }) {
 
   return (
     <div className={styles.wrap}>
-      <nav className={styles.progress} aria-label="Chuyển bài tập">
-        <button type="button" aria-label="Bài trước" disabled={index === 0 && !done}
-          onClick={() => (done ? setDone(false) : setIndex(index - 1))}>←</button>
-        <div className={styles.bar} role="progressbar" aria-label="Tiến độ" aria-valuemin={0}
-          aria-valuemax={total} aria-valuenow={index + 1}>
-          {exercises.map((e, i) => <span key={e.id} className={i <= index ? styles.filled : ""} />)}
+      <header className={`${styles.heading} ${styles.headingCentered}`}>
+        <span className={styles.eyebrow}>{skillName}</span>
+        <h1>{levelName}</h1>
+      </header>
+
+      <nav className={styles.progress} aria-label="Tiến độ bài tập">
+        <button type="button" aria-label="Bài trước" disabled={index === 0 || done}
+          onClick={() => setIndex((current) => Math.max(0, current - 1))}>←</button>
+        <div className={styles.progressTrack} role="progressbar" aria-label="Tiến độ" aria-valuemin={0}
+          aria-valuemax={total} aria-valuenow={done ? total : index + 1}>
+          <span style={{ width: `${(done ? total : index + 1) / total * 100}%` }} />
         </div>
-        <button type="button" aria-label={last ? "Hoàn thành" : "Bài tiếp theo"} disabled={done}
-          onClick={() => (last ? setDone(true) : setIndex(index + 1))}>{last ? "✓" : "→"}</button>
+        <span className={styles.counter}>{done ? total : index + 1}/{total}</span>
+        <button type="button" aria-label="Bài tiếp theo" disabled={done || last}
+          onClick={() => setIndex((current) => Math.min(total - 1, current + 1))}>→</button>
       </nav>
-      <p className={styles.meta}>
-        {skillName}: bài {index + 1}/{total}. Lịch của bạn: {minutes} phút mỗi ngày, {sessions} buổi mỗi tuần.
-      </p>
 
       {done ? (
-        <div className={styles.setup} role="status">
-          <h1>🎉 Con đã hoàn thành!</h1>
-          <p>Con đã đi hết {total} bài tập của kỹ năng này.</p>
-          <button type="button" className={styles.primary} onClick={() => { setDone(false); setIndex(0); }}>Tập lại từ đầu</button>
+        <section className={styles.complete} role="status">
+          <div className={styles.completeIcon}>🎉</div>
+          <h2>Hoàn thành level!</h2>
+          <p>Con đã hoàn thành tất cả {total} bài tập trong {levelName}.</p>
+          <button type="button" className={styles.primary} onClick={() => { setDone(false); setIndex(0); }}>Tập lại level này</button>
+          <Link href={`/thethao/bongda/co-ban/${skillId}`}>Quay lại các level</Link>
           <Link href="/thethao/bongda/co-ban">Chọn kỹ năng khác</Link>
-        </div>
+        </section>
       ) : (
         <article key={exercise.id} className={styles.exercise}>
+          <div className={styles.exerciseTopline}>
+            <span className={styles.exerciseTag}>BÀI TẬP {index + 1}</span>
+            <span className={styles.levelTag}>{levelName}</span>
+          </div>
+          <h2 className={styles.exerciseTitle}>{exercise.name}</h2>
           <Media items={exercise.media} name={exercise.name} />
-          <h1>{exercise.name}</h1>
           {SECTIONS.map(([field, title]) => exercise[field] && (
             <section key={field} className={styles.card}>
-              <h2>{title}</h2>
-              <p>{exercise[field]}</p>
+              <h3>{title}</h3>
+              <p>{formatExerciseText(exercise[field])}</p>
             </section>
           ))}
+          {last && (
+  <div className={`${styles.navigation} ${styles.navigationCentered}`}>
+    <button type="button" className={styles.primary} onClick={() => setDone(true)}>
+      Hoàn thành level ✓
+    </button>
+  </div>
+)}
         </article>
       )}
     </div>

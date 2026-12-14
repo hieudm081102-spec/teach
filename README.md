@@ -34,3 +34,31 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+## Luồng luyện tập bóng đá theo Level
+
+Giao diện hiện đi theo luồng: **Kỹ năng → Level (LV1, LV2, ...) → Bài tập**. Danh sách kỹ năng lấy từ `skills`; level lấy từ `skill_levels`; bài tập lấy từ `exercises.level_id` và chỉ hiển thị bài đã xuất bản (`is_published = true`). Các bài được sắp xếp theo `sort_order`.
+
+### Cập nhật database hiện có
+
+Chạy nội dung file `prisma/migrations/202612140001_skill_levels/migration.sql` trong SQL Editor của PostgreSQL trước khi dùng luồng Level. Migration tạo `skill_levels` và thêm `exercises.level_id` nếu chưa có; không xóa dữ liệu bài tập cũ. Sau đó:
+
+1. Tạo các level cho từng kỹ năng trong bảng `skill_levels` (mỗi kỹ năng có bộ level riêng).
+2. Gán `exercises.level_id` cho từng bài tập tương ứng.
+3. Đặt `skill_levels.is_active = true` cho level cần hiển thị và `exercises.is_published = true` cho bài tập muốn xuất bản.
+4. Đặt `sort_order` để xác định thứ tự level và bài tập.
+
+Ví dụ tạo level (thay `SKILL_ID` bằng ID thực tế lấy từ bảng `skills`):
+
+```sql
+INSERT INTO skill_levels (skill_id, name, sort_order, is_active)
+VALUES
+  ('SKILL_ID', 'LV1', 1, TRUE),
+  ('SKILL_ID', 'LV2', 2, TRUE),
+  ('SKILL_ID', 'LV3', 3, TRUE);
+```
+
+Đường dẫn ảnh/GIF/video trong `exercise_media.media_url` cần trỏ tới đường dẫn public hợp lệ, ví dụ `/media/sport/football/beginner/ball-familiarization/lv1/toe-tap.gif`. Thư mục `public/media` phải được đưa vào bản deploy để Vercel phục vụ các file này.
+
+**Lưu ý:** repository hiện dùng truy vấn PostgreSQL trực tiếp qua `pg` trong `lib/db.js`; `prisma/schema.prisma` trong bản ZIP chưa khai báo model. Vì vậy, phần cập nhật database ở trên là SQL migration chạy trực tiếp, không yêu cầu generate Prisma Client.

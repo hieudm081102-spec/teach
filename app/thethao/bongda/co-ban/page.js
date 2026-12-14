@@ -17,7 +17,7 @@ export default async function CoBan() {
   return (
     <main className="content">
       <div className={styles.wrap}>
-        <h1>Chọn một kỹ năng</h1>
+        <h1 className={styles.mainTitle}>Chọn một kỹ năng</h1>
         {skills.length === 0 && <p className={styles.notice}>Chưa có kỹ năng nào.</p>}
         {[...new Set(skills.map((s) => s.category))].map((category) => (
           <section key={category}>
