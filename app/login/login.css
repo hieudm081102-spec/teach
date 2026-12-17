@@ -1,0 +1,276 @@
+
+/* =================================
+   DAYCON - LOGIN PAGE
+================================= */
+
+.login-page {
+  min-height: 100vh;
+  padding: 50px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fafaf8;
+  font-family: inherit;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+}
+
+/* LOGO */
+
+.login-logo {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  margin-bottom: 28px;
+}
+
+.login-logo > span {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  color: #292929;
+}
+
+.login-logo .logo-dot {
+  color: #f28c00;
+}
+
+/* WELCOME */
+
+.login-welcome {
+  background: #fff0c2;
+  padding: 28px;
+  border-radius: 22px;
+  margin-bottom: 20px;
+}
+
+.login-welcome-label {
+  color: #9a6500;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.login-welcome h1 {
+  color: #292929;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+
+.login-welcome p:last-child {
+  color: #665b43;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* LOGIN CARD */
+
+.login-card {
+  background: #fff;
+  border: 1px solid #eeeeea;
+  border-radius: 22px;
+  padding: 30px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.035);
+}
+
+.login-card h2 {
+  color: #292929;
+  font-size: 23px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.login-description {
+  color: #888;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+/* FORM */
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.login-field label {
+  color: #333;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.login-input-wrap {
+  position: relative;
+}
+
+.login-field input {
+  width: 100%;
+  height: 49px;
+  padding: 0 15px;
+  border: 1px solid #e7e7e3;
+  border-radius: 12px;
+  background: #fafaf8;
+  color: #292929;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.login-field input::placeholder {
+  color: #aaa;
+}
+
+.login-field input:focus {
+  border-color: #f28c00;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 215, 106, 0.25);
+}
+
+.login-password-input {
+  padding-right: 65px !important;
+}
+
+.login-show-password {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #e47e00;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.login-show-password:hover {
+  color: #bd6800;
+}
+
+/* ERROR */
+
+.login-error {
+  color: #dc2626;
+  background: #fff1f0;
+  border: 1px solid #ffd5d2;
+  border-radius: 10px;
+  padding: 11px 13px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* BUTTON */
+
+.login-button {
+  width: 100%;
+  height: 51px;
+  margin-top: 3px;
+  border: none;
+  border-radius: 12px;
+  background: #f28c00;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.login-button:hover {
+  background: #db7d00;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(242, 140, 0, 0.2);
+}
+
+.login-button:active {
+  transform: translateY(0);
+}
+
+.login-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* REGISTER LINK */
+
+.login-register {
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+  margin-top: 25px;
+}
+
+.login-register a {
+  color: #e47e00;
+  font-weight: 800;
+  text-decoration: none;
+  margin-left: 4px;
+}
+
+.login-register a:hover {
+  text-decoration: underline;
+}
+
+/* FOOTER */
+
+.login-footer {
+  text-align: center;
+  color: #aaa;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-top: 25px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+  .login-page {
+    padding: 30px 16px;
+    align-items: flex-start;
+  }
+
+  .login-container {
+    margin-top: 15px;
+  }
+
+  .login-logo > span {
+    font-size: 30px;
+  }
+
+  .login-welcome {
+    padding: 23px;
+    border-radius: 18px;
+  }
+
+  .login-welcome h1 {
+    font-size: 22px;
+  }
+
+  .login-card {
+    padding: 23px 20px;
+    border-radius: 18px;
+  }
+
+  .login-card h2 {
+    font-size: 21px;
+  }
+}
