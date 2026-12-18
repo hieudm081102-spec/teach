@@ -11,6 +11,7 @@ export default function Home() {
       <nav className="home-links" aria-label="Khám phá">
         <Link href="/thethao">Thể thao</Link>
         <Link href="/thethao/bongda">Đá bóng</Link>
+        <Link href="/mebau">Mẹ Bầu</Link>
       </nav>
     </main>
   );

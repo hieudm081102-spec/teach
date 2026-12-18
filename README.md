@@ -62,3 +62,17 @@ VALUES
 Đường dẫn ảnh/GIF/video trong `exercise_media.media_url` cần trỏ tới đường dẫn public hợp lệ, ví dụ `/media/sport/football/beginner/ball-familiarization/lv1/toe-tap.gif`. Thư mục `public/media` phải được đưa vào bản deploy để Vercel phục vụ các file này.
 
 **Lưu ý:** repository hiện dùng truy vấn PostgreSQL trực tiếp qua `pg` trong `lib/db.js`; `prisma/schema.prisma` trong bản ZIP chưa khai báo model. Vì vậy, phần cập nhật database ở trên là SQL migration chạy trực tiếp, không yêu cầu generate Prisma Client.
+
+
+## Chủ đề Mẹ Bầu
+
+Trang Mẹ Bầu được đặt tại `/mebau`, gồm ba tab Bé, Mẹ và Bảng Lịch. Dữ liệu thai kỳ được đọc/ghi qua API `/api/pregnancy`.
+
+Cấu hình biến môi trường:
+- `DATABASE_URL` và `DIRECT_URL`: giữ nguyên kết nối cơ sở dữ liệu Daycon `teach` đang dùng.
+- `AUTH_DATABASE_URL`: giữ nguyên kết nối xác thực tài khoản hiện tại.
+- `PREGNANCY_DATABASE_URL`: thêm connection string của cơ sở dữ liệu Neon riêng tên `pregnancy`.
+
+Thêm `PREGNANCY_DATABASE_URL` trong `.env.local` khi chạy máy cá nhân và trong Vercel Project Settings → Environment Variables khi deploy. Không đưa connection string thật lên GitHub.
+
+Trang Mẹ Bầu sử dụng các bảng đã có trong database `pregnancy`: `pregnancy_profiles`, `maternal_weights`, `pregnancy_events`, `pregnancy_milestones` và `fetal_weekly_developments`. Không chạy migration tạo lại các bảng này. `pregnancy_profiles.user_id` được liên kết với ID tài khoản đang đăng nhập của Daycon; API kiểm tra session hiện tại trước khi đọc/ghi dữ liệu.
