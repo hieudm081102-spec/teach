@@ -53,21 +53,31 @@ export default function Header() {
   const accountMenuRef = useRef(null);
 
   useEffect(() => {
+    let cancelled = false;
+
     async function checkLogin() {
       try {
-        const res = await fetch("/api/auth/me");
+        const res = await fetch("/api/auth/me", {
+          cache: "no-store",
+        });
         const data = await res.json();
 
-        setUser(data.loggedIn ? data.user : null);
+        if (!cancelled) {
+          setUser(res.ok && data.loggedIn ? data.user : null);
+        }
       } catch {
-        setUser(null);
+        if (!cancelled) setUser(null);
       } finally {
-        setAuthChecked(true);
+        if (!cancelled) setAuthChecked(true);
       }
     }
 
     checkLogin();
-  }, []);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [pathname]);
 
   // ĐĂNG XUẤT
 

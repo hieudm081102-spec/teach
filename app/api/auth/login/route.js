@@ -1,4 +1,3 @@
-
 import { NextResponse } from "next/server";
 import { randomBytes, createHash } from "crypto";
 import { authQuery } from "@/lib/auth-db";
@@ -9,6 +8,7 @@ export async function POST(request) {
 
     const username = body.username?.trim();
     const password = body.password;
+    const remember = body.remember === true;
 
     if (!username || typeof password !== "string" || !password) {
       return NextResponse.json(
@@ -41,7 +41,7 @@ export async function POST(request) {
 
     const user = result.rows[0];
 
-    // Kiểm tra mật khẩu
+    // Giữ nguyên cách kiểm tra mật khẩu hiện tại của dự án
     if (user.password !== password) {
       return NextResponse.json(
         {
@@ -60,7 +60,7 @@ export async function POST(request) {
       .update(token)
       .digest("hex");
 
-    // Thời hạn đăng nhập: 7 ngày
+    // Session phía database có thời hạn 7 ngày
     const expiresAt = new Date(
       Date.now() + 7 * 24 * 60 * 60 * 1000
     );
@@ -80,19 +80,19 @@ export async function POST(request) {
       },
     });
 
+    // Có ghi nhớ: cookie tồn tại 7 ngày.
+    // Không ghi nhớ: cookie phiên, trình duyệt sẽ xóa khi đóng.
     response.cookies.set("daycon_session", token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
       path: "/",
-      expires: expiresAt,
+      ...(remember ? { expires: expiresAt } : {}),
     });
 
     return response;
-
   } catch (error) {
     console.error("Login error:", error);
-
     return NextResponse.json(
       {
         success: false,

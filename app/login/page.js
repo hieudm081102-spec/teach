@@ -11,6 +11,7 @@ export default function LoginPage() {
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [remember, setRemember] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -29,6 +30,7 @@ export default function LoginPage() {
         body: JSON.stringify({
           username,
           password,
+          remember,
         }),
       });
 
@@ -125,6 +127,33 @@ export default function LoginPage() {
                 </button>
               </div>
             </div>
+
+            {/* REMEMBER LOGIN */}
+            <label
+              className="login-remember"
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "9px",
+                margin: "4px 0 16px",
+                fontSize: "14px",
+                color: "#555",
+                cursor: "pointer",
+              }}
+            >
+              <input
+                type="checkbox"
+                checked={remember}
+                onChange={(e) => setRemember(e.target.checked)}
+                style={{
+                  width: "16px",
+                  height: "16px",
+                  accentColor: "#16a36a",
+                  cursor: "pointer",
+                }}
+              />
+              <span>Ghi nhớ đăng nhập</span>
+            </label>
 
             {/* ERROR */}
             {error && (
