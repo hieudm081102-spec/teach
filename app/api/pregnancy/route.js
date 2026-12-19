@@ -7,6 +7,27 @@ import { pregnancyQuery } from "@/lib/pregnancy-db";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+const TABLE_MISSING = "42P01"; // Postgres: bảng chưa được tạo
+
+// Chạy truy vấn cho dữ liệu "mở rộng" (nhật ký, thực phẩm). Nếu bảng chưa được
+// tạo thì trả về danh sách rỗng, để không làm hỏng toàn bộ trang Mẹ Bầu.
+async function optionalQuery(text, params) {
+  try {
+    const result = await pregnancyQuery(text, params);
+    return { rows: result.rows, ready: true };
+  } catch (error) {
+    if (error?.code === TABLE_MISSING) return { rows: [], ready: false };
+    throw error;
+  }
+}
+
+function todayUtc() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+const DIARY_MAX_LENGTH = 5000;
+const UUID_PATTERN = /^[0-9a-f-]{36}$/i;
+
 function jsonError(message, status = 400) {
   return NextResponse.json({ success: false, message }, { status });
 }
@@ -107,10 +128,14 @@ export async function GET(request) {
         events: [],
         milestones: [],
         fetalWeek: null,
+        foods: [],
+        foodsReady: true,
+        diary: [],
+        diaryReady: true,
       });
     }
 
-    const [weights, events, milestones] = await Promise.all([
+    const [weights, events, milestones, foods, diary] = await Promise.all([
       pregnancyQuery(
         `SELECT id, weight, recorded_date, note
          FROM maternal_weights
@@ -136,6 +161,26 @@ export async function GET(request) {
          WHERE is_active = TRUE
          ORDER BY week_start ASC, sort_order ASC`,
         []
+      ),
+
+      // Thực phẩm gợi ý: giao diện tự lọc theo tuần thai hiện tại.
+      optionalQuery(
+        `SELECT id, week_start, week_end, food_group, name, icon,
+                description, detail, source_note, sort_order
+         FROM pregnancy_weekly_foods
+         WHERE is_active = TRUE
+         ORDER BY food_group ASC, sort_order ASC, name ASC`,
+        []
+      ),
+
+      // Nhật ký của mẹ: mới nhất lên đầu.
+      optionalQuery(
+        `SELECT id, content, created_at, updated_at
+         FROM pregnancy_diary_entries
+         WHERE pregnancy_id = $1
+         ORDER BY created_at DESC
+         LIMIT 200`,
+        [profile.id]
       ),
     ]);
 
@@ -205,6 +250,10 @@ export async function GET(request) {
       events: events.rows,
       milestones: milestones.rows,
       fetalWeek,
+      foods: foods.rows,
+      foodsReady: foods.ready,
+      diary: diary.rows,
+      diaryReady: diary.ready,
     });
 
   } catch (error) {
@@ -231,7 +280,7 @@ export async function POST(request) {
     if (action === "save-profile") {
       const lastPeriodDate = body.lastPeriodDate;
 
-      const cycleLength = Number(body.cycleLength || 28);
+      const title = String(body.title ?? "").trim();
 
       const currentWeight =
         body.currentWeight === "" || body.currentWeight == null
@@ -242,12 +291,20 @@ export async function POST(request) {
         return jsonError("Vui lòng chọn ngày đầu kỳ kinh cuối hợp lệ.");
       }
 
-      if (
-        !Number.isInteger(cycleLength) ||
-        cycleLength < 20 ||
-        cycleLength > 45
-      ) {
-        return jsonError("Độ dài chu kỳ phải từ 20 đến 45 ngày.");
+      // LMP không được ở tương lai (cho phép lệch 1 ngày do múi giờ)
+      // và không quá 44 tuần (308 ngày) trước hôm nay.
+      if (lastPeriodDate > addDays(todayUtc(), 1)) {
+        return jsonError("Ngày đầu kỳ kinh cuối không thể ở tương lai.");
+      }
+
+      if (lastPeriodDate < addDays(todayUtc(), -309)) {
+        return jsonError(
+          "Ngày đầu kỳ kinh cuối quá xa (hơn 44 tuần). Vui lòng kiểm tra lại."
+        );
+      }
+
+      if (title.length > 100) {
+        return jsonError("Tên hồ sơ tối đa 100 ký tự.");
       }
 
       if (
@@ -261,28 +318,29 @@ export async function POST(request) {
         return jsonError("Cân nặng phải là số lớn hơn 0.");
       }
 
-      const dueDate = addDays(
-        lastPeriodDate,
-        280 + cycleLength - 28
-      );
+      // Ngày dự sinh theo LMP = ngày đầu kỳ kinh cuối + 280 ngày.
+      const dueDate = addDays(lastPeriodDate, 280);
 
       const existing = await getActiveProfile(userId);
 
       let profile;
 
       if (existing) {
+        // Giữ nguyên tên cũ nếu người dùng không gửi tên; giữ nguyên cycle_length.
+        const nextTitle = title || existing.title || "Thai kỳ của tôi";
+
         const updated = await pregnancyQuery(
           `UPDATE pregnancy_profiles
            SET dating_method = 'LAST_PERIOD',
-               last_period_date = $2,
-               due_date = $3,
-               cycle_length = $4,
+               title = $2,
+               last_period_date = $3,
+               due_date = $4,
                updated_at = NOW()
            WHERE id = $1
            RETURNING id, user_id, title, dating_method, last_period_date,
                      due_date, conception_date, cycle_length, reference_date,
                      status, created_at, updated_at`,
-          [existing.id, lastPeriodDate, dueDate, cycleLength]
+          [existing.id, nextTitle, lastPeriodDate, dueDate]
         );
 
         profile = updated.rows[0];
@@ -291,11 +349,11 @@ export async function POST(request) {
         const created = await pregnancyQuery(
           `INSERT INTO pregnancy_profiles
              (user_id, title, dating_method, last_period_date, due_date, cycle_length, status)
-           VALUES ($1, 'Thai kỳ của tôi', 'LAST_PERIOD', $2, $3, $4, 'ACTIVE')
+           VALUES ($1, $2, 'LAST_PERIOD', $3, $4, 28, 'ACTIVE')
            RETURNING id, user_id, title, dating_method, last_period_date,
                      due_date, conception_date, cycle_length, reference_date,
                      status, created_at, updated_at`,
-          [userId, lastPeriodDate, dueDate, cycleLength]
+          [userId, title || "Thai kỳ của tôi", lastPeriodDate, dueDate]
         );
 
         profile = created.rows[0];
@@ -304,7 +362,7 @@ export async function POST(request) {
       if (currentWeight !== null) {
         const recordedDate = isDate(body.weightDate)
           ? body.weightDate
-          : new Date().toISOString().slice(0, 10);
+          : todayUtc();
 
         await pregnancyQuery(
           `INSERT INTO maternal_weights
@@ -466,10 +524,95 @@ export async function POST(request) {
       return NextResponse.json({ success: true });
     }
 
+    // ---------- NHẬT KÝ CỦA MẸ ----------
+    if (action === "add-diary") {
+      const content = String(body.content ?? "").trim();
+
+      if (!content) {
+        return jsonError("Nội dung nhật ký không được để trống.");
+      }
+
+      if (content.length > DIARY_MAX_LENGTH) {
+        return jsonError(`Nhật ký tối đa ${DIARY_MAX_LENGTH} ký tự.`);
+      }
+
+      const result = await pregnancyQuery(
+        `INSERT INTO pregnancy_diary_entries (pregnancy_id, content)
+         VALUES ($1, $2)
+         RETURNING id, content, created_at, updated_at`,
+        [profile.id, content]
+      );
+
+      return NextResponse.json({ success: true, entry: result.rows[0] });
+    }
+
+    if (action === "update-diary") {
+      const content = String(body.content ?? "").trim();
+
+      if (!UUID_PATTERN.test(String(body.entryId || ""))) {
+        return jsonError("Nhật ký không hợp lệ.");
+      }
+
+      if (!content) {
+        return jsonError("Nội dung nhật ký không được để trống.");
+      }
+
+      if (content.length > DIARY_MAX_LENGTH) {
+        return jsonError(`Nhật ký tối đa ${DIARY_MAX_LENGTH} ký tự.`);
+      }
+
+      // Chỉ sửa được nhật ký thuộc hồ sơ thai kỳ của chính người dùng.
+      const result = await pregnancyQuery(
+        `UPDATE pregnancy_diary_entries d
+         SET content = $3, updated_at = NOW()
+         FROM pregnancy_profiles p
+         WHERE d.id = $1
+           AND d.pregnancy_id = p.id
+           AND p.user_id = $2
+         RETURNING d.id, d.content, d.created_at, d.updated_at`,
+        [body.entryId, userId, content]
+      );
+
+      if (!result.rowCount) {
+        return jsonError("Không tìm thấy nhật ký.", 404);
+      }
+
+      return NextResponse.json({ success: true, entry: result.rows[0] });
+    }
+
+    if (action === "delete-diary") {
+      if (!UUID_PATTERN.test(String(body.entryId || ""))) {
+        return jsonError("Nhật ký không hợp lệ.");
+      }
+
+      const result = await pregnancyQuery(
+        `DELETE FROM pregnancy_diary_entries d
+         USING pregnancy_profiles p
+         WHERE d.id = $1
+           AND d.pregnancy_id = p.id
+           AND p.user_id = $2
+         RETURNING d.id`,
+        [body.entryId, userId]
+      );
+
+      if (!result.rowCount) {
+        return jsonError("Không tìm thấy nhật ký.", 404);
+      }
+
+      return NextResponse.json({ success: true });
+    }
+
     return jsonError("Thao tác không được hỗ trợ.");
 
   } catch (error) {
     console.error("Pregnancy POST error:", error);
+
+    if (error?.code === TABLE_MISSING) {
+      return jsonError(
+        "Bảng nhật ký chưa được tạo trong database. Hãy chạy file prisma/migrations/202612190001_pregnancy_diary_foods/migration.sql trên Neon.",
+        500
+      );
+    }
 
     return jsonError(
       "Không thể lưu dữ liệu thai kỳ vào Neon. Vui lòng thử lại.",

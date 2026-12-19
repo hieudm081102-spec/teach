@@ -76,3 +76,12 @@ Cấu hình biến môi trường:
 Thêm `PREGNANCY_DATABASE_URL` trong `.env.local` khi chạy máy cá nhân và trong Vercel Project Settings → Environment Variables khi deploy. Không đưa connection string thật lên GitHub.
 
 Trang Mẹ Bầu sử dụng các bảng đã có trong database `pregnancy`: `pregnancy_profiles`, `maternal_weights`, `pregnancy_events`, `pregnancy_milestones` và `fetal_weekly_developments`. Không chạy migration tạo lại các bảng này. `pregnancy_profiles.user_id` được liên kết với ID tài khoản đang đăng nhập của Daycon; API kiểm tra session hiện tại trước khi đọc/ghi dữ liệu.
+
+### Mẹ Bầu: nhật ký, thực phẩm theo tuần và cách bổ sung dữ liệu
+
+- **Bảng mới (chạy 1 lần trên Neon, database `pregnancy`)**: `prisma/migrations/202612190001_pregnancy_diary_foods/migration.sql` tạo `pregnancy_diary_entries` (Nhật ký của mẹ) và `pregnancy_weekly_foods` (thực phẩm gợi ý theo tuần). File chỉ dùng `CREATE ... IF NOT EXISTS`, không sửa/xóa bảng cũ. Chưa chạy file này thì trang vẫn hoạt động, riêng nhật ký sẽ báo "chưa được cài đặt" và mục thực phẩm hiện "chưa có dữ liệu".
+- **Kiểm tra schema thật (chỉ đọc)**: `node scripts/check-pregnancy-db.mjs`.
+- **Ảnh theo tuần thai**: thêm ảnh vào `public/pregnancy/` rồi khai báo ở `lib/pregnancy-content.js` (`BABY_IMAGES`, `MOTHER_IMAGES`). Hiện chỉ có `baby.png` và `Mommy.png` nên mọi tuần dùng chung 1 ảnh.
+- **Bảng kích thước bé/trái cây**: `FRUIT_SIZES` trong `lib/pregnancy-content.js`, mỗi mốc áp dụng cho một khoảng tuần rõ ràng.
+- **Thực phẩm theo tuần**: thêm dòng vào bảng `pregnancy_weekly_foods` (`week_start`–`week_end`, `food_group`, `name`, `icon`, `description`...). Khung vuốt ngang và phần "Thực phẩm nên ăn" dùng chung một nguồn dữ liệu này.
+- **Ngày dự sinh** = ngày đầu kỳ kinh cuối (LMP) + 280 ngày. Cột `DATE` của database `pregnancy` được đọc dưới dạng chuỗi `YYYY-MM-DD` để không bị lệch ngày theo múi giờ.
