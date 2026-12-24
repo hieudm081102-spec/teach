@@ -787,3 +787,35 @@ button.math-tool-card { width: 100%; font: inherit; cursor: pointer; }
   .math-operation { min-height: 82px; }
   .math-operation b { font-size: 1.5rem; }
 }
+
+
+/* AI worksheet creator */
+.math-grade-options { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+.math-choice { min-height:44px; border:1px solid #dce5de; border-radius:11px; background:#fff; color:#345267; font:inherit; font-weight:750; cursor:pointer; }
+.math-choice.selected { border:2px solid #4e8d9c; background:#edf7f3; color:#123458; }
+.math-type-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.math-type-card { display:flex; flex-direction:column; align-items:flex-start; gap:7px; min-height:125px; padding:15px; border:1px solid #e2e9e2; border-radius:15px; background:#fff; text-align:left; cursor:pointer; color:#345267; }
+.math-type-card b { font-size:1.35rem; color:#4e8d9c; }
+.math-type-card strong { color:#123458; }
+.math-type-card span { font-size:.8rem; line-height:1.45; color:#74818b; }
+.math-type-card.selected { outline:2px solid #4e8d9c; background:#f0f8f5; }
+.math-config-reveal { padding-top:4px; animation:mathPop .2s ease both; }
+.math-ai-modal { width:min(620px,100%); }
+.math-loading-note { display:flex; align-items:center; justify-content:center; gap:10px; color:#4e8d9c; font-size:.88rem; }
+.math-loading-note .math-spinner { border-color:#d8e9e1; border-top-color:#4e8d9c; }
+.math-answer-row { display:flex; align-items:center; gap:8px; margin-top:12px; }
+.math-answer-row input { width:125px; height:42px; margin:0; padding:7px 10px; }
+.math-answer-row span { color:#667781; font-size:.9rem; }
+.math-inline-action { margin:12px 10px 0 0; padding:0; border:0; background:none; color:#347b78; font:inherit; font-size:.84rem; font-weight:750; cursor:pointer; }
+.math-hint { margin:10px 0 0; padding:10px 12px; border-radius:10px; background:#f2f8f3; color:#45675b; font-size:.88rem; }
+.math-feedback { margin:12px 0 0; color:#287b63; font-weight:800; }
+.math-solution { margin-top:10px; padding:11px 13px; border-radius:11px; background:#f7f9f5; color:#52616a; font-size:.86rem; line-height:1.55; }
+.math-solution ol { margin:6px 0 0 18px; padding:0; }
+.math-solution li { margin:3px 0; }
+@media(max-width:600px) {
+ .math-grade-options { gap:5px; }
+ .math-choice { font-size:.82rem; }
+ .math-type-options { grid-template-columns:1fr; }
+ .math-type-card { min-height:100px; }
+ .math-ai-modal { max-height:94dvh; }
+}
