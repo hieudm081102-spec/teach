@@ -17,7 +17,7 @@ import {
 const MENU = [
   { href: "/", label: "Trang chủ" },
   { href: "/thethao", label: "Thể Thao" },
-  { href: "/chude2", label: "Chủ đề 2" },
+  { href: "/hoctap", label: "Học Tập" },
   { href: "/chude3", label: "Chủ đề 3" },
   { href: "/chude4", label: "Chủ đề 4" },
   { href: "/mebau", label: "Mẹ Bầu" },
@@ -28,13 +28,19 @@ const MENU = [
 // =====================================
 
 const DROPDOWN_MENUS = {
+  "/hoctap": {
+    title: "Học Tập",
+    items: [
+      { label: "Toán học", href: "/hoctap/toan-hoc" },
+      { label: "Tiếng Việt", href: "/hoctap/tieng-viet" },
+      { label: "Tiếng Anh", href: "/hoctap/tieng-anh" },
+    ],
+  },
+
   "/thethao": {
     title: "Thể thao",
     items: [
       { label: "Đá bóng", href: "/thethao/bongda" },
-      { label: "Bóng chuyền", href: "#" },
-      { label: "Cầu lông", href: "#" },
-      { label: "Kĩ năng khác", href: "#" },
     ],
   },
 };

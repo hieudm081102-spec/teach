@@ -64,6 +64,15 @@ VALUES
 **Lưu ý:** repository hiện dùng truy vấn PostgreSQL trực tiếp qua `pg` trong `lib/db.js`; `prisma/schema.prisma` trong bản ZIP chưa khai báo model. Vì vậy, phần cập nhật database ở trên là SQL migration chạy trực tiếp, không yêu cầu generate Prisma Client.
 
 
+## Chủ đề Học Tập – Toán lớp 2
+
+- Điều hướng Học Tập: `/hoctap`; Toán học: `/hoctap/toan-hoc`; Tiếng Việt và Tiếng Anh hiện là trang giới thiệu Coming Soon.
+- Thêm `MATH_DATABASE_URL` trỏ tới database Neon `math`. Không thay đổi `DATABASE_URL`, `AUTH_DATABASE_URL` hoặc `PREGNANCY_DATABASE_URL`.
+- API tạo đề: `POST /api/math/worksheets`; tải đề: `GET /api/math/worksheets/[id]`; nộp/chấm bài: `POST /api/math/worksheets/[id]/submit`; xem lần làm gần nhất: `GET /api/math/worksheets/[id]/result`.
+- Module sử dụng các bảng có sẵn `math_worksheets`, `math_questions`, `math_attempts`; không chạy migration và không sửa schema. Các bảng Pomodoro nếu có trong database không bị tác động.
+- API xác thực session bằng cookie `daycon_session` và bảng `sessions/users` của hệ thống đăng nhập hiện tại. Đáp án và lời giải chỉ được trả về sau khi nộp bài.
+- Cấu hình `MATH_DATABASE_URL` trong `.env.local` khi chạy local và trong Vercel Project Settings → Environment Variables khi deploy. Không commit connection string thật lên GitHub.
+
 ## Chủ đề Mẹ Bầu
 
 Trang Mẹ Bầu được đặt tại `/mebau`, gồm ba tab Bé, Mẹ và Bảng Lịch. Dữ liệu thai kỳ được đọc/ghi qua API `/api/pregnancy`.
