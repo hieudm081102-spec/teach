@@ -16,6 +16,7 @@ import BabyTab from "./components/BabyTab";
 import MotherTab from "./components/MotherTab";
 import CalendarTab from "./components/CalendarTab";
 import ProfileModal from "./components/ProfileModal";
+import LookupModal from "./components/LookupModal";
 
 const TABS = [
   { id: "baby", label: "Bé", icon: "♡" },
@@ -45,6 +46,7 @@ export default function PregnancyDashboard() {
   const [notice, setNotice] = useState("");
   const [saving, setSaving] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+  const [lookupType, setLookupType] = useState(null);
 
   // Tải dữ liệu từ API /api/pregnancy (Neon).
   const loadData = useCallback(async ({ silent = false } = {}) => {
@@ -164,6 +166,10 @@ export default function PregnancyDashboard() {
 
   const closeProfileModal = useCallback(() => {
     setModalOpen(false);
+  }, []);
+
+  const closeLookupModal = useCallback(() => {
+    setLookupType(null);
   }, []);
 
   // Lưu hồ sơ thai kỳ.
@@ -338,6 +344,8 @@ export default function PregnancyDashboard() {
             runAction={runAction}
             postAction={postAction}
             onOpenProfile={openProfileModal}
+            onOpenFoodLookup={() => setLookupType("food")}
+            onOpenVitaminLookup={() => setLookupType("vitamins")}
           />
         </section>
 
@@ -360,6 +368,10 @@ export default function PregnancyDashboard() {
         <div className={styles.toast} role="status">
           {notice}
         </div>
+      )}
+
+      {lookupType && (
+        <LookupModal type={lookupType} onClose={closeLookupModal} />
       )}
 
       {modalOpen && (

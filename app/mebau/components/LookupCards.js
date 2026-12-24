@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import styles from "../pregnancy.module.css";
 import { scrollToFoodDetail } from "./FoodSections";
 
@@ -38,20 +37,20 @@ function BasketIcon() {
 }
 
 // Ba card tra cứu: 2 card dẫn tới trang riêng, 1 card cuộn xuống phần thực phẩm.
-export default function LookupCards() {
+export default function LookupCards({ onOpenFood, onOpenVitamins }) {
   return (
     <div className={styles.lookupGrid}>
-      <Link href="/mebau/tra-cuu-thuc-pham" className={styles.lookupCard}>
+      <button type="button" className={styles.lookupCard} onClick={onOpenFood}>
         <span className={styles.lookupIcon}><FoodIcon /></span>
         <strong>Tra cứu thực phẩm</strong>
         <p>Tìm hiểu những thực phẩm mẹ bầu có thể sử dụng.</p>
-      </Link>
+      </button>
 
-      <Link href="/mebau/tra-cuu-vitamin" className={styles.lookupCard}>
+      <button type="button" className={styles.lookupCard} onClick={onOpenVitamins}>
         <span className={styles.lookupIcon}><VitaminIcon /></span>
         <strong>Tra cứu vitamin &amp; dưỡng chất</strong>
         <p>Tìm hiểu vai trò của các vitamin và dưỡng chất trong thai kỳ.</p>
-      </Link>
+      </button>
 
       <button type="button" className={styles.lookupCard} onClick={scrollToFoodDetail}>
         <span className={styles.lookupIcon}><BasketIcon /></span>

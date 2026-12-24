@@ -229,3 +229,75 @@
   .stripTrack { scroll-behavior:auto; }
   .lookupCard,.headerFlower { transition:none; }
 }
+
+/* ===== Modal tra cứu thực phẩm và vitamin ===== */
+.lookupBackdrop { position:fixed; inset:0; z-index:130; display:grid; place-items:center; padding:20px; background:rgba(48,30,37,.42); backdrop-filter:blur(3px); animation:lookupFade .18s ease-out; }
+.lookupModal { display:flex; flex-direction:column; width:min(850px,100%); max-height:min(820px,calc(100dvh - 40px)); overflow:hidden; border:1px solid rgba(240,223,227,.9); border-radius:24px; background:#fffafa; box-shadow:0 24px 70px rgba(70,40,50,.25); animation:lookupRise .18s ease-out; }
+.lookupModalHead { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; padding:25px 28px 20px; border-bottom:1px solid var(--line); background:linear-gradient(120deg,#fff8f7,#fff0f2); }
+.lookupModalHead h2 { margin:7px 0 5px; font-size:clamp(1.25rem,3vw,1.65rem); }
+.lookupModalHead p { margin:0; color:var(--muted); line-height:1.5; }
+.lookupBody { min-height:250px; overflow-y:auto; padding:22px 28px 26px; }
+.lookupSearch { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:12px; min-height:52px; padding:0 16px; border:1px solid #e9cbd4; border-radius:15px; background:#fff; box-shadow:0 5px 16px rgba(115,66,80,.05); }
+.lookupSearch:focus-within { outline:3px solid rgba(203,112,135,.14); border-color:var(--rose); }
+.lookupSearch > span { color:var(--rose); font-size:1.8rem; line-height:1; }
+.lookupSearch input { width:100%; min-width:0; border:0; outline:0; background:transparent; color:var(--ink); font:inherit; }
+.lookupSearch input::placeholder { color:#ad9ba1; }
+.lookupSearchDisabled { background:#fff7f7; }
+.lookupSearchDisabled input { cursor:not-allowed; }
+.lookupResults { display:grid; gap:9px; margin-top:17px; }
+.lookupResult { display:flex; justify-content:space-between; align-items:center; gap:14px; width:100%; padding:14px 16px; border:1px solid #f0e2e6; border-radius:15px; background:#fff; color:var(--ink); text-align:left; cursor:pointer; transition:border-color .15s,background .15s,transform .15s; }
+.lookupResult:hover { border-color:#e8b9c6; background:#fff7f7; transform:translateY(-1px); }
+.lookupResult span { display:grid; gap:5px; min-width:0; }
+.lookupResult strong { line-height:1.4; }
+.lookupResult small { color:var(--muted); font-size:.78rem; }
+.lookupResult b { color:var(--rose); font-size:1.5rem; }
+.lookupStatus,.lookupError { padding:24px 14px; color:var(--muted); text-align:center; line-height:1.6; }
+.lookupError { color:#a33d4c; }
+.lookupSource { margin:14px 0 0; color:#a18c92; font-size:.76rem; }
+.lookupBack { margin:0 0 15px; padding:7px 0; border:0; background:transparent; color:#a6536d; font:inherit; font-weight:750; cursor:pointer; }
+.lookupDetailHead { margin-bottom:17px; }
+.lookupDetailHead h3 { margin:0 0 6px; font-size:1.15rem; }
+.lookupDetailHead p { margin:0; color:var(--muted); font-size:.85rem; }
+.lookupTableWrap { overflow-x:auto; border:1px solid var(--line); border-radius:15px; background:white; }
+.lookupTable { width:100%; border-collapse:collapse; font-size:.9rem; }
+.lookupTable th,.lookupTable td { padding:12px 15px; border-bottom:1px solid #f3e8eb; text-align:left; }
+.lookupTable th { background:#fff1f3; color:#925268; font-weight:800; }
+.lookupTable td:nth-child(2),.lookupTable th:nth-child(2) { text-align:right; font-variant-numeric:tabular-nums; }
+.lookupTable tr:last-child td { border-bottom:0; }
+.lookupNotice { display:flex; align-items:flex-start; gap:14px; margin-top:18px; padding:18px; border:1px solid #f0dfe3; border-radius:17px; background:linear-gradient(140deg,#fff6f5,#fff1e4); }
+.lookupNotice > span { display:grid; place-items:center; flex:0 0 42px; width:42px; height:42px; border-radius:14px; background:#ffd6dc; color:#a6536d; font-size:1.5rem; }
+.lookupNotice strong { display:block; margin:2px 0 6px; color:#8f4e63; }
+.lookupNotice p { margin:0; color:#806d73; font-size:.9rem; line-height:1.65; }
+@keyframes lookupFade { from { opacity:0; } to { opacity:1; } }
+@keyframes lookupRise { from { opacity:.7; transform:translateY(8px) scale(.99); } to { opacity:1; transform:translateY(0) scale(1); } }
+@media(max-width:600px) {
+  .lookupBackdrop { padding:9px; }
+  .lookupModal { max-height:calc(100dvh - 18px); min-height:min(540px,calc(100dvh - 18px)); border-radius:19px; }
+  .lookupModalHead { padding:19px 18px 16px; gap:10px; }
+  .lookupBody { padding:17px 16px 20px; }
+  .lookupTable { min-width:460px; }
+  .lookupNotice { padding:14px; }
+}
+@media(prefers-reduced-motion:reduce) { .lookupBackdrop,.lookupModal { animation:none; } }
+.lookupNutrientPreview { color:#9a6878 !important; line-height:1.45; }
+
+/* Đánh giá an toàn thực phẩm lấy trực tiếp từ bảng foods trong Neon. */
+.lookupSafety { margin:0 0 20px; padding:16px 18px; border:1px solid #e8e1e4; border-radius:16px; background:#f8f7f7; color:var(--ink); }
+.lookupSafetyHeading { display:grid; gap:4px; margin-bottom:7px; }
+.lookupSafetyHeading strong { font-size:1rem; }
+.lookupSafetyHeading span,.lookupSafety p { color:#74666b; font-size:.88rem; line-height:1.6; }
+.lookupSafety p { margin:7px 0 0; }
+.lookupSafety_suitable { border-color:#b9dfc5; background:#f0faf3; }
+.lookupSafety_suitable .lookupSafetyHeading strong { color:#247447; }
+.lookupSafety_caution { border-color:#f0d79b; background:#fff9e9; }
+.lookupSafety_caution .lookupSafetyHeading strong { color:#93630c; }
+.lookupSafety_avoid { border-color:#efc0c0; background:#fff2f2; }
+.lookupSafety_avoid .lookupSafetyHeading strong { color:#a33d45; }
+.lookupSafety_unknown { border-color:#e7dfe2; background:#f8f6f7; }
+.lookupSafety_unknown .lookupSafetyHeading strong { color:#665b60; }
+.lookupSafetyBadge { display:inline-flex; width:max-content; max-width:100%; padding:4px 9px; border-radius:999px; font-size:.74rem !important; font-weight:800; }
+.lookupSafetyBadge_suitable { background:#e5f5e9; color:#247447 !important; }
+.lookupSafetyBadge_caution { background:#fff1cc; color:#93630c !important; }
+.lookupSafetyBadge_avoid { background:#ffe2e2; color:#a33d45 !important; }
+.lookupSafetyBadge_unknown { background:#efebed; color:#665b60 !important; }
+.lookupSubheading { margin:18px 0 9px; color:#805267; font-size:.96rem; }

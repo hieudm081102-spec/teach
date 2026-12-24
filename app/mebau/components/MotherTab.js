@@ -94,6 +94,8 @@ export default function MotherTab({
   runAction,
   postAction,
   onOpenProfile,
+  onOpenFoodLookup,
+  onOpenVitaminLookup,
 }) {
   const hasWeek = Boolean(age);
   const weekFoods = hasWeek ? getFoodsForWeek(foods, age.currentWeek) : [];
@@ -165,7 +167,7 @@ export default function MotherTab({
 
       <FoodStrip foods={weekFoods} week={age?.currentWeek} hasWeek={hasWeek} ready={foodsReady} />
 
-      <LookupCards />
+      <LookupCards onOpenFood={onOpenFoodLookup} onOpenVitamins={onOpenVitaminLookup} />
 
       <FoodDetail foods={weekFoods} week={age?.currentWeek} hasWeek={hasWeek} ready={foodsReady} />
 
