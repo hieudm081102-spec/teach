@@ -15,8 +15,8 @@ export default function HocTapPage() {
           <span className="math-tool-icon">➗</span><strong>Toán học</strong>
           <span>Luyện tập Toán học lớp 2</span><span className="math-tool-action">Khám phá →</span>
         </Link>
-        <Link href="/hoctap/tieng-viet" className="math-tool-card math-tool-disabled">
-          <span className="math-tool-icon">📖</span><strong>Tiếng Việt</strong><span>Không gian học Tiếng Việt</span><span className="math-coming-soon">COMING SOON</span>
+        <Link href="/hoctap/tieng-viet" className="math-tool-card math-tool-primary">
+          <span className="math-tool-icon">📖</span><strong>Tiếng Việt</strong><span>Đọc truyện và rèn luyện kỹ năng đọc hiểu</span><span className="math-tool-action">Khám phá →</span>
         </Link>
         <Link href="/hoctap/tieng-anh" className="math-tool-card math-tool-disabled">
           <span className="math-tool-icon">🔤</span><strong>Tiếng Anh</strong><span>Khám phá thế giới ngôn ngữ</span><span className="math-coming-soon">COMING SOON</span>

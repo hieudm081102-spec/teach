@@ -66,7 +66,7 @@ VALUES
 
 ## Chủ đề Học Tập – Toán lớp 2
 
-- Điều hướng Học Tập: `/hoctap`; Toán học: `/hoctap/toan-hoc`; Tiếng Việt và Tiếng Anh hiện là trang giới thiệu Coming Soon.
+- Điều hướng Học Tập: `/hoctap`; Toán học: `/hoctap/toan-hoc`; Tiếng Việt: `/hoctap/tieng-viet` (Tạo Truyện bằng AI). Tiếng Anh vẫn là trang giới thiệu Coming Soon.
 - Thêm `MATH_DATABASE_URL` trỏ tới database Neon `math`. Không thay đổi `DATABASE_URL`, `AUTH_DATABASE_URL` hoặc `PREGNANCY_DATABASE_URL`.
 - API tạo đề: `POST /api/math/worksheets`; tải đề: `GET /api/math/worksheets/[id]`; nộp/chấm bài: `POST /api/math/worksheets/[id]/submit`; xem lần làm gần nhất: `GET /api/math/worksheets/[id]/result`.
 - Module sử dụng các bảng có sẵn `math_worksheets`, `math_questions`, `math_attempts`; không chạy migration và không sửa schema. Các bảng Pomodoro nếu có trong database không bị tác động.
@@ -94,3 +94,14 @@ Trang Mẹ Bầu sử dụng các bảng đã có trong database `pregnancy`: `p
 - **Bảng kích thước bé/trái cây**: `FRUIT_SIZES` trong `lib/pregnancy-content.js`, mỗi mốc áp dụng cho một khoảng tuần rõ ràng.
 - **Thực phẩm theo tuần**: thêm dòng vào bảng `pregnancy_weekly_foods` (`week_start`–`week_end`, `food_group`, `name`, `icon`, `description`...). Khung vuốt ngang và phần "Thực phẩm nên ăn" dùng chung một nguồn dữ liệu này.
 - **Ngày dự sinh** = ngày đầu kỳ kinh cuối (LMP) + 280 ngày. Cột `DATE` của database `pregnancy` được đọc dưới dạng chuỗi `YYYY-MM-DD` để không bị lệch ngày theo múi giờ.
+
+
+## Chủ đề Học Tập – Tiếng Việt / Tạo Truyện
+
+- Thêm `VIETNAMESE_DATABASE_URL` trỏ tới database Neon `Vietnamese`. Giữ nguyên `DATABASE_URL`, `AUTH_DATABASE_URL`, `MATH_DATABASE_URL` và các kết nối khác.
+- Cần có `GEMINI_API_KEY` ở phía server (đang dùng chung key với chức năng tạo bài Toán). Có thể đặt `GEMINI_MODEL` để chọn model Gemini; mặc định theo model đang dùng trong API tạo Toán của dự án.
+- API cấu hình: `GET /api/vietnamese/reading-config` đọc các bảng `reading_topics`, `reading_durations`, `reading_levels`, `reading_genres`, `reading_skills` và lấy các giá trị `question_count` đang có trong `reading_configs`.
+- API tạo truyện: `POST /api/vietnamese/generate-story`; API đọc lại truyện đã lưu: `GET /api/vietnamese/stories/[id]`. Tạo truyện yêu cầu đăng nhập Daycon bằng session hiện tại.
+- Dữ liệu được lưu vào `reading_configs`, `reading_config_skills`, `reading_stories`, `reading_questions`. Các lựa chọn chủ đề/thể loại/trình độ/kỹ năng lấy trực tiếp từ database; không thêm bảng/cột. Vì schema hiện tại không có cột lưu chủ đề tự do hoặc thể loại tự nhập, giao diện dùng chủ đề có sẵn và một ô gợi ý thêm (chỉ dùng làm ngữ cảnh sáng tác, không lưu thành cột riêng); không có lựa chọn thể loại `KHÁC`.
+- Số lượng câu hỏi chỉ hiển thị những giá trị đang tồn tại trong `reading_configs`; API cũng kiểm tra lại trước khi tạo.
+- Thêm `VIETNAMESE_DATABASE_URL` vào `.env.local` khi chạy local và Vercel Project Settings → Environment Variables khi deploy. Không commit connection string hoặc API key lên GitHub. Không cần chạy migration và không chỉnh `prisma/schema.prisma`.
