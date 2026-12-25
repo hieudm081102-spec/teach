@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { endPomodoroBeforeLogout } from "@/components/pomodoro/store";
 import {
   useEffect,
   useLayoutEffect,
@@ -89,6 +90,7 @@ export default function Header() {
 
   async function handleLogout() {
     try {
+      await endPomodoroBeforeLogout();
       const res = await fetch("/api/auth/logout", {
         method: "POST",
       });
