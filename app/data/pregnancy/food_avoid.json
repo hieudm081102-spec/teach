@@ -1,0 +1,507 @@
+{
+  "version": "1.0",
+  "description": "Danh sách thực phẩm cần tránh hoặc hạn chế trong thai kỳ, đối chiếu với hướng dẫn từ WHO, FDA, CDC và NHS.",
+  "last_updated": "2026-12-26",
+  "total_records": 16,
+  "foods": [
+    {
+      "food_id": "FP001",
+      "slug": "ca-chua-ham-luong-thuy-ngan-cao",
+      "ten_thuc_pham": "Cá có hàm lượng thủy ngân cao (cá mập, cá kiếm, cá thu vua, cá ngói)",
+      "ten_goc": "High-mercury fish (shark, swordfish, king mackerel, tilefish)",
+      "classification": "AVOID",
+      "risk_level": "HIGH",
+      "reason": "Chứa hàm lượng thủy ngân (methylmercury) cao, có thể tích tụ trong cơ thể và đi qua nhau thai.",
+      "health_risks": [
+        "Ảnh hưởng đến sự phát triển não bộ và hệ thần kinh của thai nhi"
+      ],
+      "safe_alternative": "Các loại cá ít thủy ngân như cá hồi, cá trích, cá mòi, cá cơm, tôm, cá tuyết, cá rô phi.",
+      "safe_preparation": "Nấu chín kỹ toàn bộ cá (nhiệt độ bên trong tối thiểu 63°C / 145°F).",
+      "quantity_limit": 0,
+      "quantity_unit": "khẩu phần/tuần",
+      "pregnancy_stage": "ALL",
+      "evidence_level": "HIGH",
+      "references": [
+        {
+          "organization": "FDA",
+          "title": "Advice about Eating Fish",
+          "url": "https://www.fda.gov/food/consumers/advice-about-eating-fish"
+        },
+        {
+          "organization": "NHS",
+          "title": "Foods to avoid in pregnancy - Fish",
+          "url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/"
+        }
+      ],
+      "review_status": "VERIFIED"
+    },
+    {
+      "food_id": "FP002",
+      "slug": "ca-va-hai-san-song-chua-nau-chin",
+      "ten_thuc_pham": "Cá sống, hải sản sống hoặc tái (sushi cá sống, hàu sống, gỏi cá)",
+      "ten_goc": "Raw or undercooked fish and shellfish",
+      "classification": "AVOID",
+      "risk_level": "HIGH",
+      "reason": "Có nguy cơ nhiễm vi khuẩn (như Listeria, Salmonella, Vibrio) và ký sinh trùng (như giun tròn Anisakis).",
+      "health_risks": [
+        "Ngộ độc thực phẩm nghiêm trọng",
+        "Nhiễm khuẩn Listeria gây sảy thai, sinh non hoặc thai lưu",
+        "Mất nước và suy nhược cơ thể mẹ"
+      ],
+      "safe_alternative": "Sushi rau củ, sushi nhân chín (cua giả chín, tôm chín) hoặc hải sản nấu chín kỹ.",
+      "safe_preparation": "Nấu chín hải sản đến nhiệt độ an toàn (cá đục và tách thớ dễ dàng; tôm, sò chuyển màu trắng đục; nghêu, hàu mở vỏ).",
+      "quantity_limit": 0,
+      "quantity_unit": "khẩu phần/tuần",
+      "pregnancy_stage": "ALL",
+      "evidence_level": "HIGH",
+      "references": [
+        {
+          "organization": "CDC",
+          "title": "Safer Food Choices for Pregnant People",
+          "url": "https://www.cdc.gov/food-safety/foods/pregnant-women.html"
+        },
+        {
+          "organization": "FDA",
+          "title": "Food Safety for Moms to Be",
+          "url": "https://www.fda.gov/food/people-risk-foodborne-illness/food-safety-pregnant-women-and-their-unborn-babies"
+        }
+      ],
+      "review_status": "VERIFIED"
+    },
+    {
+      "food_id": "FP003",
+      "slug": "ca-xong-khoi-lanh",
+      "ten_thuc_pham": "Cá hun khói lạnh (lát cá hồi hun khói lạnh, nova, lox)",
+      "ten_goc": "Cold-smoked or cured fish",
+      "classification": "AVOID",
+      "risk_level": "HIGH",
+      "reason": "Cá hun khói lạnh không qua quá trình nấu chín hoàn toàn nên có thể chứa vi khuẩn Listeria monocytogenes.",
+      "health_risks": [
+        "Nhiễm khuẩn Listeriosis",
+        "Nguy cơ sảy thai, sinh non hoặc nhiễm trùng sơ sinh"
+      ],
+      "safe_alternative": "Cá hồi đóng hộp tiệt trùng hoặc cá hồi tươi nấu chín kỹ.",
+      "safe_preparation": "Chỉ ăn khi đã được nấu chín nóng hổi (bốc khói, đạt ít nhất 74°C / 165°F) trong các món nướng, súp hoặc mì.",
+      "quantity_limit": 0,
+      "quantity_unit": "khẩu phần/tuần",
+      "pregnancy_stage": "ALL",
+      "evidence_level": "HIGH",
+      "references": [
+        {
+          "organization": "NHS",
+          "title": "Foods to avoid in pregnancy - Smoked fish",
+          "url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/"
+        },
+        {
+          "organization": "CDC",
+          "title": "Listeria and Pregnancy",
+          "url": "https://www.cdc.gov/listeria/risk-factors/pregnant-women.html"
+        }
+      ],
+      "review_status": "VERIFIED"
+    },
+    {
+      "food_id": "FP004",
+      "slug": "thit-song-hoac-tai",
+      "ten_thuc_pham": "Thịt sống hoặc chưa nấu chín kỹ (bít tết tái, nem chua, thịt sống băm)",
+      "ten_goc": "Raw or undercooked meat",
+      "classification": "AVOID",
+      "risk_level": "HIGH",
+      "reason": "Có thể chứa ký sinh trùng Toxoplasma gondii và các vi khuẩn như Salmonella, E. coli, Listeria.",
+      "health_risks": [
+        "Bệnh Toxoplasmosis có thể gây tổn thương não hoặc mắt ở thai nhi",
+        "Ngộ độc thực phẩm nặng",
+        "Sảy thai hoặc sinh non"
+      ],
+      "safe_alternative": "Thịt bò, heo, cừu, gia cầm đã nấu chín hoàn toàn.",
+      "safe_preparation": "Nấu chín kỹ không còn màu hồng bên trong. Nhiệt độ tối thiểu: thịt miếng nguyên 63°C (145°F), thịt xay 71°C (160°F), gia cầm 74°C (165°F).",
+      "quantity_limit": 0,
+      "quantity_unit": "khẩu phần/tuần",
+      "pregnancy_stage": "ALL",
+      "evidence_level": "HIGH",
+      "references": [
+        {
+          "organization": "WHO",
+          "title": "Five keys to safer food",
+          "url": "https://www.who.int/publications/i/item/9789241594639"
+        },
+        {
+          "organization": "NHS",
+          "title": "Foods to avoid in pregnancy - Meat",
+          "url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/"
+        }
+      ],
+      "review_status": "VERIFIED"
+    },
+    {
+      "food_id": "FP005",
+      "slug": "thit-nguoi-va-xuc-xich-an-lien",
+      "ten_thuc_pham": "Thịt nguội, giăm bông, xúc xích ăn liền, pate đông lạnh",
+      "ten_goc": "Deli meats, hot dogs, refrigerated pates",
+      "classification": "AVOID",
+      "risk_level": "HIGH",
+      "reason": "Nguy cơ cao nhiễm vi khuẩn Listeria có thể phát triển ngay cả ở nhiệt độ tủ lạnh.",
+      "health_risks": [
+        "Nhiễm khuẩn Listeriosis",
+        "Biến chứng thai kỳ nghiêm trọng (sảy thai, thai lưu, nhiễm trùng máu ở trẻ sơ sinh)"
+      ],
+      "safe_alternative": "Thịt tươi nấu chín tại nhà, thịt gia cầm nướng hoặc luộc chín.",
+      "safe_preparation": "Nếu muốn ăn, phải hâm nóng lại đến khi bốc khói (nhiệt độ bên trong tối thiểu 74°C / 165°F) trước khi dùng.",
+      "quantity_limit": 0,
+      "quantity_unit": "khẩu phần/tuần",
+      "pregnancy_stage": "ALL",
+      "evidence_level": "HIGH",
+      "references": [
+        {
+          "organization": "CDC",
+          "title": "Safer Food Choices for Pregnant People",
+          "url": "https://www.cdc.gov/food-safety/foods/pregnant-women.html"
+        },
+        {
+          "organization": "FDA",
+          "title": "Listeria from Food Safety for Moms to Be",
+          "url": "https://www.fda.gov/food/people-risk-foodborne-illness/food-safety-pregnant-women-and-their-unborn-babies"
+        }
+      ],
+      "review_status": "VERIFIED"
+    },
+    {
+      "food_id": "FP006",
+      "slug": "gan-va-san-pham-tu-gan",
+      "ten_thuc_pham": "Gan động vật và các sản phẩm chứa gan (pate gan, dầu gan cá)",
+      "ten_goc": "Liver and liver products",
+      "classification": "AVOID",
+      "risk_level": "HIGH",
+      "reason": "Chứa hàm lượng rất cao vitamin A dạng retinol.",
+      "health_risks": [
+        "Thừa vitamin A (retinol) có thể gây dị tật bẩm sinh cho thai nhi, đặc biệt trong 3 tháng đầu"
+      ],
+      "safe_alternative": "Thực phẩm giàu beta-carotene (tiền vitamin A) như cà rốt, bí đỏ, khoai lang, rau lá xanh đậm.",
+      "safe_preparation": "Nên tránh hoàn toàn gan và các sản phẩm từ gan trong thai kỳ theo khuyến cáo của NHS.",
+      "quantity_limit": 0,
+      "quantity_unit": "khẩu phần/tuần",
+      "pregnancy_stage": "ALL",
+      "evidence_level": "HIGH",
+      "references": [
+        {
+          "organization": "NHS",
+          "title": "Foods to avoid in pregnancy - Liver",
+          "url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/"
+        }
+      ],
+      "review_status": "VERIFIED"
+    },
+    {
+      "food_id": "FP007",
+      "slug": "trung-song-hoac-long-dao",
+      "ten_thuc_pham": "Trứng sống hoặc chưa chín kỹ (trứng lòng đào, sốt mayonnaise tươi làm từ trứng sống)",
+      "ten_goc": "Raw or undercooked eggs",
+      "classification": "AVOID",
+      "risk_level": "MEDIUM",
+      "reason": "Có nguy cơ nhiễm vi khuẩn Salmonella.",
+      "health_risks": [
+        "Ngộ độc thực phẩm (nôn mửa, tiêu chảy, sốt)",
+        "Hiếm gặp hơn có thể gây co thắt tử cung dẫn đến sinh non"
+      ],
+      "safe_alternative": "Trứng đã nấu chín hoàn toàn cả lòng trắng và lòng đỏ, hoặc các sản phẩm làm từ trứng đã tiệt trùng.",
+      "safe_preparation": "Luộc, chiên hoặc nấu cho đến khi lòng trắng và lòng đỏ đều đông đặc hoàn toàn.",
+      "quantity_limit": 0,
+      "quantity_unit": "khẩu phần/tuần",
+      "pregnancy_stage": "ALL",
+      "evidence_level": "HIGH",
+      "references": [
+        {
+          "organization": "CDC",
+          "title": "Safer Food Choices for Pregnant People",
+          "url": "https://www.cdc.gov/food-safety/foods/pregnant-women.html"
+        },
+        {
+          "organization": "FDA",
+          "title": "Food Safety for Moms to Be - Eggs",
+          "url": "https://www.fda.gov/food/people-risk-foodborne-illness/food-safety-pregnant-women-and-their-unborn-babies"
+        }
+      ],
+      "review_status": "VERIFIED"
+    },
+    {
+      "food_id": "FP008",
+      "slug": "sua-va-che-pham-sua-chua-tiet-trung",
+      "ten_thuc_pham": "Sữa tươi nguyên chất và chế phẩm từ sữa chưa tiệt trùng",
+      "ten_goc": "Unpasteurized milk and dairy products",
+      "classification": "AVOID",
+      "risk_level": "HIGH",
+      "reason": "Sữa chưa tiệt trùng có thể chứa vi khuẩn nguy hiểm như Listeria, E. coli, Salmonella và Campylobacter.",
+      "health_risks": [
+        "Nhiễm khuẩn Listeriosis",
+        "Sảy thai, sinh non hoặc bệnh nặng ở trẻ sơ sinh"
+      ],
+      "safe_alternative": "Sữa, sữa chua và phô mai đã được tiệt trùng (pasteurized).",
+      "safe_preparation": "Luôn kiểm tra nhãn mác có ghi chữ 'đã tiệt trùng' (pasteurized) trước khi sử dụng.",
+      "quantity_limit": 0,
+      "quantity_unit": "khẩu phần/tuần",
+      "pregnancy_stage": "ALL",
+      "evidence_level": "HIGH",
+      "references": [
+        {
+          "organization": "FDA",
+          "title": "Food Safety for Moms to Be - Dairy",
+          "url": "https://www.fda.gov/food/people-risk-foodborne-illness/food-safety-pregnant-women-and-their-unborn-babies"
+        },
+        {
+          "organization": "CDC",
+          "title": "Raw Milk",
+          "url": "https://www.cdc.gov/food-safety/foods/raw-milk.html"
+        }
+      ],
+      "review_status": "VERIFIED"
+    },
+    {
+      "food_id": "FP009",
+      "slug": "pho-mai-mem-chua-tiet-trung",
+      "ten_thuc_pham": "Phô mai mềm có mốc hoặc làm từ sữa chưa tiệt trùng (Brie, Camembert, Feta, Queso Fresco, Gorgonzola)",
+      "ten_goc": "Unpasteurized soft cheeses and mold-ripened cheeses",
+      "classification": "AVOID",
+      "risk_level": "HIGH",
+      "reason": "Độ ẩm cao và độ axit thấp tạo điều kiện lý tưởng cho vi khuẩn Listeria phát triển.",
+      "health_risks": [
+        "Nhiễm khuẩn Listeriosis gây nguy hiểm cho mẹ và thai nhi"
+      ],
+      "safe_alternative": "Phô mai cứng (Cheddar, Parmesan) hoặc phô mai mềm đã tiệt trùng (cream cheese, mozzarella, cottage cheese tiệt trùng).",
+      "safe_preparation": "Nếu dùng phô mai mềm có mốc, chỉ ăn khi đã được nấu chín bốc khói (như nướng trên pizza hoặc trong nước sốt nóng).",
+      "quantity_limit": 0,
+      "quantity_unit": "khẩu phần/tuần",
+      "pregnancy_stage": "ALL",
+      "evidence_level": "HIGH",
+      "references": [
+        {
+          "organization": "NHS",
+          "title": "Foods to avoid in pregnancy - Cheese",
+          "url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/"
+        },
+        {
+          "organization": "CDC",
+          "title": "Listeria and Soft Cheeses",
+          "url": "https://www.cdc.gov/listeria/risk-factors/pregnant-women.html"
+        }
+      ],
+      "review_status": "VERIFIED"
+    },
+    {
+      "food_id": "FP010",
+      "slug": "rau-mam-song",
+      "ten_thuc_pham": "Rau mầm sống (giá đỗ sống, mầm cỏ linh lăng, mầm củ cải)",
+      "ten_goc": "Raw sprouts",
+      "classification": "AVOID",
+      "risk_level": "MEDIUM",
+      "reason": "Hạt giống cần môi trường ấm và ẩm để nảy mầm, đây cũng là điều kiện lý tưởng cho vi khuẩn Salmonella, E. coli và Listeria phát triển bên trong hạt.",
+      "health_risks": [
+        "Ngộ độc thực phẩm nặng do vi khuẩn không thể rửa sạch bằng nước lạnh"
+      ],
+      "safe_alternative": "Rau xanh lá nấu chín hoặc salad làm từ rau củ tươi đã rửa sạch kỹ.",
+      "safe_preparation": "Nấu chín hoàn toàn giá đỗ và các loại rau mầm (xào, luộc, trụng sôi kỹ) trước khi ăn.",
+      "quantity_limit": 0,
+      "quantity_unit": "khẩu phần/tuần",
+      "pregnancy_stage": "ALL",
+      "evidence_level": "HIGH",
+      "references": [
+        {
+          "organization": "CDC",
+          "title": "Safer Food Choices for Pregnant People",
+          "url": "https://www.cdc.gov/food-safety/foods/pregnant-women.html"
+        },
+        {
+          "organization": "FDA",
+          "title": "Food Safety for Moms to Be - Fruits and Vegetables",
+          "url": "https://www.fda.gov/food/people-risk-foodborne-illness/food-safety-pregnant-women-and-their-unborn-babies"
+        }
+      ],
+      "review_status": "VERIFIED"
+    },
+    {
+      "food_id": "FP011",
+      "slug": "ruou-bia-va-do-uong-co-con",
+      "ten_thuc_pham": "Rượu, bia và mọi loại đồ uống có cồn",
+      "ten_goc": "Alcohol",
+      "classification": "AVOID",
+      "risk_level": "HIGH",
+      "reason": "Cồn đi qua nhau thai trực tiếp đến thai nhi. Không có lượng cồn nào được chứng minh là an toàn trong suốt thai kỳ.",
+      "health_risks": [
+        "Hội chứng rượu bào thai (Fetal Alcohol Spectrum Disorders - FASDs)",
+        "Tổn thương não và chậm phát triển trí tuệ, thể chất",
+        "Sảy thai, sinh non hoặc thai lưu"
+      ],
+      "safe_alternative": "Nước lọc, nước ép trái cây tiệt trùng, trà thảo mộc an toàn cho thai kỳ, mocktail không cồn (0.0% ABV).",
+      "safe_preparation": "Tránh hoàn toàn 100% trong suốt quá trình chuẩn bị mang thai và mang thai.",
+      "quantity_limit": 0,
+      "quantity_unit": "ml/ngày",
+      "pregnancy_stage": "ALL",
+      "evidence_level": "HIGH",
+      "references": [
+        {
+          "organization": "WHO",
+          "title": "Preventing alcohol-exposed pregnancies",
+          "url": "https://www.who.int/health-topics/alcohol"
+        },
+        {
+          "organization": "CDC",
+          "title": "Alcohol Use During Pregnancy",
+          "url": "https://www.cdc.gov/alcohol-pregnancy/about/index.html"
+        },
+        {
+          "organization": "NHS",
+          "title": "Drinking alcohol while pregnant",
+          "url": "https://www.nhs.uk/pregnancy/keeping-well/drinking-alcohol-while-pregnant/"
+        }
+      ],
+      "review_status": "VERIFIED"
+    },
+    {
+      "food_id": "FP012",
+      "slug": "nuoc-ep-trai-cay-chua-tiet-trung",
+      "ten_thuc_pham": "Nước ép trái cây và rượu táo tươi chưa tiệt trùng",
+      "ten_goc": "Unpasteurized juices and cider",
+      "classification": "AVOID",
+      "risk_level": "MEDIUM",
+      "reason": "Có thể chứa vi khuẩn có hại như E. coli và Salmonella do không qua xử lý nhiệt diệt khuẩn.",
+      "health_risks": [
+        "Ngộ độc thực phẩm gây tiêu chảy, mất nước nghiêm trọng"
+      ],
+      "safe_alternative": "Nước ép trái cây đóng hộp đã tiệt trùng hoặc trái cây tươi nguyên quả đã rửa sạch và gọt vỏ.",
+      "safe_preparation": "Chỉ sử dụng nước ép có nhãn 'đã tiệt trùng' (pasteurized) hoặc đun sôi nếu không chắc chắn về nguồn gốc.",
+      "quantity_limit": 0,
+      "quantity_unit": "ml/ngày",
+      "pregnancy_stage": "ALL",
+      "evidence_level": "HIGH",
+      "references": [
+        {
+          "organization": "FDA",
+          "title": "Talking About Juice Safety",
+          "url": "https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-juice-safety"
+        },
+        {
+          "organization": "CDC",
+          "title": "Safer Food Choices for Pregnant People",
+          "url": "https://www.cdc.gov/food-safety/foods/pregnant-women.html"
+        }
+      ],
+      "review_status": "VERIFIED"
+    },
+    {
+      "food_id": "FP013",
+      "slug": "caffeine",
+      "ten_thuc_pham": "Caffeine (cà phê, trà đen/xanh, nước tăng lực, nước ngọt có ga chứa caffeine, sô-cô-la)",
+      "ten_goc": "Caffeine",
+      "classification": "LIMIT",
+      "risk_level": "MEDIUM",
+      "reason": "Caffeine đi qua nhau thai và cơ thể thai nhi không thể chuyển hóa hiệu quả. Tiêu thụ quá nhiều có liên quan đến các kết cục thai kỳ bất lợi.",
+      "health_risks": [
+        "Tăng nguy cơ nhẹ cân khi sinh",
+        "Tăng nguy cơ sảy thai nếu tiêu thụ quá mức khuyến cáo"
+      ],
+      "safe_alternative": "Cà phê khử caffeine (decaf), trà thảo mộc không caffeine được xác nhận an toàn, nước lọc, sữa tiệt trùng.",
+      "safe_preparation": "Giới hạn tổng lượng caffeine từ mọi nguồn không quá 200 mg/ngày (theo NHS và ACOG).",
+      "quantity_limit": 200,
+      "quantity_unit": "mg/ngày",
+      "pregnancy_stage": "ALL",
+      "evidence_level": "HIGH",
+      "references": [
+        {
+          "organization": "NHS",
+          "title": "Foods to avoid in pregnancy - Caffeine",
+          "url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/"
+        },
+        {
+          "organization": "WHO",
+          "title": "Restricting caffeine intake during pregnancy",
+          "url": "https://www.who.int/tools/elena/interventions/caffeine-pregnancy"
+        }
+      ],
+      "review_status": "VERIFIED"
+    },
+    {
+      "food_id": "FP014",
+      "slug": "ca-nguy-co-thuy-ngan-trung-binh",
+      "ten_thuc_pham": "Cá ngừ vây dài (Albacore) và cá ngừ đóng hộp",
+      "ten_goc": "Tuna (Albacore/white tuna and canned light tuna)",
+      "classification": "LIMIT",
+      "risk_level": "MEDIUM",
+      "reason": "Chứa lượng thủy ngân ở mức trung bình, cao hơn so với nhóm cá 'Lựa chọn tốt nhất'.",
+      "health_risks": [
+        "Tích tụ thủy ngân nếu ăn quá nhiều, có thể ảnh hưởng sự phát triển thần kinh của thai nhi"
+      ],
+      "safe_alternative": "Cá hồi, cá mòi, cá cơm, tôm, cá minh thái (thuộc nhóm ít thủy ngân nhất).",
+      "safe_preparation": "Nấu chín kỹ. Theo FDA, có thể ăn tối đa khoảng 1 khẩu phần (khoảng 113g) cá ngừ trắng Albacore mỗi tuần.",
+      "quantity_limit": 113,
+      "quantity_unit": "gram/tuần",
+      "pregnancy_stage": "ALL",
+      "evidence_level": "HIGH",
+      "references": [
+        {
+          "organization": "FDA",
+          "title": "Advice about Eating Fish",
+          "url": "https://www.fda.gov/food/consumers/advice-about-eating-fish"
+        }
+      ],
+      "review_status": "VERIFIED"
+    },
+    {
+      "food_id": "FP015",
+      "slug": "rau-cu-qua-chua-rua-sach",
+      "ten_thuc_pham": "Rau củ quả tươi chưa rửa sạch",
+      "ten_goc": "Unwashed fruits and vegetables",
+      "classification": "AVOID",
+      "risk_level": "MEDIUM",
+      "reason": "Bề mặt đất và nước tưới có thể làm rau củ nhiễm ký sinh trùng Toxoplasma gondii và vi khuẩn E. coli, Listeria, Salmonella.",
+      "health_risks": [
+        "Bệnh Toxoplasmosis ảnh hưởng não và thị lực thai nhi",
+        "Ngộ độc thực phẩm"
+      ],
+      "safe_alternative": "Rau củ quả tươi đã rửa sạch kỹ hoặc nấu chín.",
+      "safe_preparation": "Rửa sạch dưới vòi nước chảy, chà vỏ đối với rau củ có vỏ cứng (như dưa lưới, khoai tây), gọt vỏ hoặc nấu chín kỹ trước khi ăn.",
+      "quantity_limit": 0,
+      "quantity_unit": "khẩu phần/tuần",
+      "pregnancy_stage": "ALL",
+      "evidence_level": "HIGH",
+      "references": [
+        {
+          "organization": "NHS",
+          "title": "Foods to avoid in pregnancy - Fruit and veg with soil",
+          "url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/"
+        },
+        {
+          "organization": "WHO",
+          "title": "Five keys to safer food",
+          "url": "https://www.who.int/publications/i/item/9789241594639"
+        }
+      ],
+      "review_status": "VERIFIED"
+    },
+    {
+      "food_id": "FP016",
+      "slug": "cam-thao",
+      "ten_thuc_pham": "Rễ cam thảo và kẹo cam thảo đen",
+      "ten_goc": "Licorice root",
+      "classification": "AVOID",
+      "risk_level": "MEDIUM",
+      "reason": "Chứa glycyrrhizin, hợp chất có thể làm tăng huyết áp và ảnh hưởng đến hormone thai kỳ.",
+      "health_risks": [
+        "Tăng nguy cơ tăng huyết áp thai kỳ",
+        "Liên quan đến nguy cơ sinh non và ảnh hưởng phát triển thần kinh thai nhi trong một số nghiên cứu"
+      ],
+      "safe_alternative": "Trà gừng, trà bạc hà hoặc các loại gia vị tự nhiên an toàn.",
+      "safe_preparation": "Tránh sử dụng trà hoặc thực phẩm bổ sung chiết xuất rễ cam thảo.",
+      "quantity_limit": 0,
+      "quantity_unit": "khẩu phần/tuần",
+      "pregnancy_stage": "ALL",
+      "evidence_level": "MEDIUM",
+      "references": [
+        {
+          "organization": "NHS",
+          "title": "Foods to avoid in pregnancy - Liquorice",
+          "url": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/"
+        }
+      ],
+      "review_status": "VERIFIED"
+    }
+  ]
+}
